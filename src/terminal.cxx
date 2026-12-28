@@ -185,8 +185,13 @@ void Terminal::enable_out( void ) {
 	SetConsoleOutputCP( 65001 );
 	_consoleOut = GetStdHandle( STD_OUTPUT_HANDLE );
 	GetConsoleMode( _consoleOut, &_origOutMode );
+#ifdef REPLXX_WINDOWS_NO_VT
+	// don't enable VT processing; always emulate escape sequences
+	_autoEscape = false;
+#else
 	_autoEscape = SetConsoleMode( _consoleOut, _origOutMode | ENABLE_VIRTUAL_TERMINAL_PROCESSING ) != 0;
 #endif
+#endif // _WIN32
 }
 
 void Terminal::disable_out( void ) {
