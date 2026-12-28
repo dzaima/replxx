@@ -66,6 +66,7 @@ public:
 	void notify_event( EVENT_TYPE );
 	void jump_cursor( int, int );
 	void set_cursor_visible( bool );
+	void complete_line_wrap( void );
 #ifndef _WIN32
 	int read_verbatim( char32_t*, int );
 	int install_window_change_handler( void );

@@ -1035,18 +1035,17 @@ void Replxx::ReplxxImpl::refresh_line( HINT_ACTION hintAction_ ) {
 	_prompt.write(numLines>0);
 	_prompt._cursorRowOffset = _prompt._extraLines;
 	// display the input line
-	if ( ( xEndOfInput == 0 ) && ( yEndOfInput > 0 ) && ! _data.is_empty() && ( _data.back() != '\n' ) ) {
-		_terminal.clear_screen( Terminal::CLEAR_SCREEN::TO_END );
-		_terminal.write32( _display.data(), static_cast<int>( _display.size() ) );
-		// we have to generate our own newline on line wrap
-		_terminal.write8( "\n", 1 );
-	} else if ( _hasNewlines ) {
+	bool endsWithWrap( ( xEndOfInput == 0 ) && ( yEndOfInput > 0 ) && ! _data.is_empty() && ( _data.back() != '\n' ) );
+	if ( endsWithWrap || _hasNewlines ) {
 		_terminal.clear_screen( Terminal::CLEAR_SCREEN::TO_END );
 		_terminal.write32( _display.data(), static_cast<int>( _display.size() ) );
 	} else {
 		_terminal.write32( _display.data(), _displayInputLength );
 		_terminal.clear_screen( Terminal::CLEAR_SCREEN::TO_END );
 		_terminal.write32( _display.data() + _displayInputLength, static_cast<int>( _display.size() ) - _displayInputLength );
+	}
+	if ( endsWithWrap ) {
+		_terminal.complete_line_wrap();
 	}
 	// position the cursor
 	_terminal.jump_cursor( xCursorPos, -( yEndOfInput - yCursorPos ) );
@@ -2588,12 +2587,11 @@ void Replxx::ReplxxImpl::dynamic_refresh(Prompt& oldPrompt, Prompt& newPrompt, c
 	// display the input line
 	_terminal.write32( buf32, len );
 
-#ifndef _WIN32
-	// we have to generate our own newline on line wrap
+	// if the last character landed in the last column, complete the line wrap
 	if ( ( xEndOfInput == 0 ) && ( yEndOfInput > 0 ) && ( len > 0 ) && ( buf32[len - 1] != '\n' ) ) {
-		_terminal.write8( "\n", 1 );
+		_terminal.complete_line_wrap();
 	}
-#endif
+
 	// position the cursor
 	_terminal.jump_cursor(
 		xCursorPos, // 0-based on Win32

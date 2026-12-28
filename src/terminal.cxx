@@ -747,6 +747,19 @@ void Terminal::set_cursor_visible( bool visible_ ) {
 void Terminal::set_cursor_visible( bool ) {}
 #endif
 
+// Call after output whose last character landed in the last column, before jump_cursor()
+void Terminal::complete_line_wrap( void ) {
+#ifdef _WIN32
+	if ( ! _autoEscape ) {
+		// VT processing is off; the console has already wrapped
+		return;
+	}
+#endif
+	// VT terminals defer the wrap until the next printable character, and
+	// a cursor move cancels it, so we have to emit the newline ourselves
+	write8( "\n", 1 );
+}
+
 #ifndef _WIN32
 int Terminal::read_verbatim( char32_t* buffer_, int size_ ) {
 	int len( 0 );
