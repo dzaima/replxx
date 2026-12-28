@@ -750,7 +750,7 @@ void Terminal::set_cursor_visible( bool ) {}
 // Call after output whose last character landed in the last column, before jump_cursor()
 void Terminal::complete_line_wrap( void ) {
 #ifdef _WIN32
-	if ( ! _autoEscape ) {
+	if ( ! _autoEscape && ! ( _origOutMode & ENABLE_VIRTUAL_TERMINAL_PROCESSING ) ) {
 		// VT processing is off; the console has already wrapped
 		return;
 	}
