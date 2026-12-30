@@ -29,6 +29,7 @@ private:
 	DWORD _origOutMode;
 	DWORD _origInMode;
 	bool _autoEscape;
+	bool _windowsNoVT;
 	WORD _oldDisplayAttribute;
 	UINT const _inputCodePage;
 	UINT const _outputCodePage;
@@ -67,6 +68,7 @@ public:
 	void jump_cursor( int, int );
 	void set_cursor_visible( bool );
 	void complete_line_wrap( void );
+	void set_windows_no_vt( bool );
 #ifndef _WIN32
 	int read_verbatim( char32_t*, int );
 	int install_window_change_handler( void );

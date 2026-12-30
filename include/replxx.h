@@ -531,6 +531,15 @@ REPLXX_IMPEXP void replxx_set_unique_history( Replxx*, int val );
  */
 REPLXX_IMPEXP void replxx_set_no_color( Replxx*, int val );
 
+/*! \brief Control Windows console Virtual Terminal (VT) processing.
+ *
+ * By default (zero), replxx tries to enable VT processing and falls back to emulation on failure.
+ * When non-zero, replxx always uses emulation and leaves the console output mode unchanged.
+ *
+ * \param val - if set to non-zero then always emulate escape sequences instead of enabling VT processing.
+ */
+REPLXX_IMPEXP void replxx_set_windows_no_vt( Replxx*, int val );
+
 /*! \brief Enable/disable (prompt width) indent for multiline entry.
  *
  * \param val - if set to non-zero then multiline indent will be enabled.

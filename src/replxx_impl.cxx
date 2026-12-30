@@ -2551,6 +2551,10 @@ void Replxx::ReplxxImpl::set_no_color( bool val ) {
 	_noColor = val;
 }
 
+void Replxx::ReplxxImpl::set_windows_no_vt( bool val ) {
+	_terminal.set_windows_no_vt( val );
+}
+
 void Replxx::ReplxxImpl::set_indent_multiline( bool val ) {
 	_indentMultiline = val;
 }

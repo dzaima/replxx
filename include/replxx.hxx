@@ -636,6 +636,15 @@ public:
 	 */
 	void set_no_color( bool val );
 
+	/*! \brief Control Windows console Virtual Terminal (VT) processing.
+	 *
+	 * By default (false), replxx tries to enable VT processing and falls back to emulation on failure.
+	 * When true, replxx always uses emulation and leaves the console output mode unchanged.
+	 *
+	 * \param val - if set to true then always emulate escape sequences instead of enabling VT processing.
+	 */
+	void set_windows_no_vt( bool val );
+
 	/*! \brief Enable/disable (prompt width) indent for multiline entry.
 	 *
 	 * \param val - if set to true then multiline indent will be enabled.

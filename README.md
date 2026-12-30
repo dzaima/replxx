@@ -86,13 +86,6 @@ cmake -G "Visual Studio 12 2013 Win64" -DCMAKE_BUILD_TYPE=Release ..
 
 3. Open the generated file `replxx.sln` in the `build` subdirectory with Visual Studio.
 
-#### Windows-specific configuration
-
-Define `REPLXX_WINDOWS_NO_VT` when building replxx to make it always emulate
-VT escape sequences with Win32 console calls. By default, replxx enables the
-console's VT processing and emulates the sequences only if `SetConsoleMode()`
-fails. This can help on consoles with unreliable VT support, such as Wine's.
-
 ## Tested with...
 
  * Linux text only console ($TERM = linux)
