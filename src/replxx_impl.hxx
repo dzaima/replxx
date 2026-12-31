@@ -190,6 +190,7 @@ public:
 	void set_immediate_completion( bool val );
 	void set_unique_history( bool );
 	void set_no_color( bool val );
+	void set_windows_no_vt( bool val );
 	void set_indent_multiline( bool val );
 	void set_max_history_size( int len );
 	void set_completion_count_cutoff( int len );

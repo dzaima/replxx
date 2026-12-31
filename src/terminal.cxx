@@ -87,6 +87,8 @@ Terminal::Terminal( void )
 	, _consoleIn( INVALID_HANDLE_VALUE )
 	, _origOutMode()
 	, _origInMode()
+	, _autoEscape( false )
+	, _windowsNoVT( false )
 	, _oldDisplayAttribute()
 	, _inputCodePage( GetConsoleCP() )
 	, _outputCodePage( GetConsoleOutputCP() )
@@ -185,8 +187,12 @@ void Terminal::enable_out( void ) {
 	SetConsoleOutputCP( 65001 );
 	_consoleOut = GetStdHandle( STD_OUTPUT_HANDLE );
 	GetConsoleMode( _consoleOut, &_origOutMode );
-	_autoEscape = SetConsoleMode( _consoleOut, _origOutMode | ENABLE_VIRTUAL_TERMINAL_PROCESSING ) != 0;
-#endif
+	if ( _windowsNoVT ) {
+		_autoEscape = false;
+	} else {
+		_autoEscape = SetConsoleMode( _consoleOut, _origOutMode | ENABLE_VIRTUAL_TERMINAL_PROCESSING ) != 0;
+	}
+#endif // _WIN32
 }
 
 void Terminal::disable_out( void ) {
@@ -746,6 +752,27 @@ void Terminal::set_cursor_visible( bool visible_ ) {
 #else
 void Terminal::set_cursor_visible( bool ) {}
 #endif
+
+// Call after output whose last character landed in the last column, before jump_cursor()
+void Terminal::complete_line_wrap( void ) {
+#ifdef _WIN32
+	if ( ! _autoEscape && ! ( _origOutMode & ENABLE_VIRTUAL_TERMINAL_PROCESSING ) ) {
+		// VT processing is off; the console has already wrapped
+		return;
+	}
+#endif
+	// VT terminals defer the wrap until the next printable character, and
+	// a cursor move cancels it, so we have to emit the newline ourselves
+	write8( "\n", 1 );
+}
+
+void Terminal::set_windows_no_vt( bool val ) {
+#ifdef _WIN32
+	_windowsNoVT = val;
+#else
+	(void)val;
+#endif
+}
 
 #ifndef _WIN32
 int Terminal::read_verbatim( char32_t* buffer_, int size_ ) {
